@@ -158,12 +158,12 @@ the saved-partition evaluation, then synthesis.
 
 ## Reproducing
 
-Python 3.11.16, macOS arm64. Versions pinned in `requirements.txt`.
+Python 3.11.16, macOS arm64. Install with conda: XGBoost 3.4.2 is on conda-forge
+but not on PyPI. `requirements.txt` records the same versions.
 
 ```bash
-conda create -n clintox python=3.11
+conda env create -f environment.yml
 conda activate clintox
-pip install -r requirements.txt
 python -m ipykernel install --user --name clintox
 ```
 

@@ -5,6 +5,10 @@
 # The PyTorch MPS backend is NOT deterministic for this model - the same
 # seed gave locked-test AUPRC from 0.070 to 0.592 across repeats. Run
 # src/multiseed_gine_locked.py on CPU for reproducible numbers.
+#
+# INSTALL WITH CONDA: xgboost 3.4.2 is on conda-forge but not on PyPI, so
+# `pip install -r requirements.txt` cannot resolve this file. Use
+# `conda env create -f environment.yml` instead.
 
 numpy==2.4.6
 pandas==3.0.6
