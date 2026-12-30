@@ -28,17 +28,19 @@ Molecular Machine Learning; Toxicity Prediction; ClinTox; Data Curation; Scaffol
 
 ## CONCLUSIONS
 
-In these ClinTox experiments, dataset construction, stereochemical encoding, and splitting strategy were associated with changes in measured average precision. The random-validation curation difference exceeded the spread across the classical models studied; that ordering did not hold under scaffold validation. Because curation changed the evaluated population, the comparison does not isolate a causal improvement from training-data quality. The larger scaffold-associated chirality increment remains a descriptive observation.
+In these ClinTox experiments, dataset construction, stereochemical encoding, and splitting strategy changed measured average precision. The unadjusted random-validation curation difference exceeded the spread across the classical models studied, though that ordering did not hold under scaffold validation. When evaluation folds were held fixed on the 1,442 unambiguous molecules, removing the 38 conflicting records from training yielded smaller mean AP differences (+0.012 random, +0.021 scaffold), indicating that changing evaluation membership accounted for much of the unadjusted jump. Largest-fragment standardization of the 14 multi-fragment records changed mean AP by less than 0.004. The larger scaffold-associated chirality increment remains a descriptive observation.
 
-Saved-partition XGBoost predictions showed ranking signal, but evaluation molecules had participated in earlier development analyses. These results therefore do not establish independently validated generalization. Final probability accuracy did not exceed retrospective prevalence references by Brier score, and sensitivity at threshold 0.50 was 0.40 and 0.60.
+Saved-partition XGBoost predictions showed ranking signal, yet evaluation molecules had appeared in earlier development analyses. These results do not establish independently validated generalization. Final probability accuracy did not exceed retrospective prevalence references by Brier score, and sensitivity at threshold 0.50 was 0.40 and 0.60.
 
-Repeated GINE training demonstrated substantial variability in the tested implementation and environment. A single training run was insufficient to support an architectural conclusion, and the study does not establish superiority of fingerprint or graph representations. The evidence supports more explicit reporting of curation, evaluation history, metrics, and training variability. Independent evaluation and a controlled curation comparison are needed before stronger claims about drug-development utility can be made.
+Repeated GINE training showed wide variability in the tested implementation and environment. A single training run cannot support an architectural conclusion, and the study does not establish superiority of fingerprint or graph representations. The evidence supports explicit reporting of curation, evaluation history, metrics, and training variability. Independent evaluation on external data is needed before stronger claims about drug-development utility can be made.
 
 ## ACKNOWLEDGMENTS
 
-This research was conducted independently by the student author.
+This research was conducted independently by Jace E. Roman. No additional funding was requested or awarded to complete this work.
 
-[Author to confirm funding statement.]
+## CODE AND DATA AVAILABILITY
+
+All datasets, split assignments, analysis notebooks, ablation scripts, and figure-generation code are archived in the project repository at https://github.com/z5rcnws7bz-eng/Ai-Drug-Discovery-ClinTox.
 
 ## REFERENCES
 

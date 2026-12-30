@@ -45,7 +45,11 @@ The XGBoost curation sensitivity analysis used achiral fingerprints on each comp
 | Benchmark-faithful | Scaffold | 0.398 | 0.087 | 5.26 |
 | Structure-consistent | Scaffold | 0.433 | 0.113 | 6.72 |
 
-Mean AP was 0.081 higher after curation under random validation and 0.035 higher under scaffold validation. The random difference exceeded the 0.062 AP spread between the classical models; the scaffold difference was smaller than their approximately 0.048 spread. Curation changed training data, evaluation membership and prevalence together. Neither the AP differences nor the AP/prevalence ratios isolate a causal benefit from improved training labels.
+Mean AP was 0.081 higher after curation under random validation and 0.035 higher under scaffold validation. The random difference exceeded the 0.062 AP spread between the classical models; the scaffold difference was smaller than their approximately 0.048 spread. Curation changed training data, evaluation membership, and prevalence together.
+
+When evaluation membership and prevalence were held fixed on the 1,442-molecule structure-consistent folds (`src/controlled_ablations.py`, shuffled `StratifiedGroupKFold` for scaffold splits), removing the 38 conflicting records from training changed achiral XGBoost mean AP by +0.012 (SD 0.050; 0.462 vs. 0.450) under random validation and +0.021 (SD 0.066; 0.445 vs. 0.425) under scaffold validation. Holding evaluation folds constant therefore reduced the curation-associated AP difference relative to the unadjusted full-dataset comparison.
+
+In a paired largest-fragment ablation on the same 50-fold partitions, retaining only the largest RDKit fragment altered 14 records and left mean achiral XGBoost AP nearly unchanged: 0.462 intact versus 0.462 largest-fragment (mean paired difference -0.00001, SD 0.026) under random validation, and 0.445 intact versus 0.442 largest-fragment (mean paired difference -0.0037, SD 0.033) under scaffold validation.
 
 ## Stereochemical encoding
 

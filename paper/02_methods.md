@@ -8,7 +8,9 @@ This was a retrospective in silico benchmarking study using the public ClinTox d
 
 SMILES were parsed with RDKit and converted to canonical isomeric SMILES [cite:rdkit]. The audit examined parsing validity, molecular fragments, repeated canonical structures, contradictory labels, scaffold groups, and stereochemical information. The benchmark-faithful dataset retained all RDKit-valid records. The structure-consistent dataset excluded all records associated with contradictory canonical structure-label groups; no replacement labels were inferred.
 
-Multi-fragment structures were retained intact. This avoided introducing a largest-fragment rule that would alter a subset composed entirely of positive records in the benchmark-faithful data. Sensitivity to alternative fragment handling was not evaluated.
+Multi-fragment structures were retained intact in the primary analysis to avoid altering a subset composed entirely of positive records in the benchmark-faithful data. To test whether counterions or salt fragments acted as a shortcut, a paired ablation (`src/controlled_ablations.py`) standardized the 14 multi-fragment records in the structure-consistent dataset to their largest RDKit fragment by heavy-atom count and compared intact versus largest-fragment achiral XGBoost performance on identical 50-fold Random and Scaffold (`StratifiedGroupKFold`, `shuffle=True`, seeds 42 through 51) partitions.
+
+A controlled curation ablation also evaluated training-label removal on fixed evaluation folds. Using the same 50-fold Random and Scaffold partitions of the 1,442 structure-consistent molecules, achiral XGBoost was trained either on the structure-consistent training fold alone or on that fold augmented with the 38 conflicting-label records excluded during curation, while keeping the 1,442-molecule evaluation fold identical across both conditions.
 
 ## Molecular representations
 

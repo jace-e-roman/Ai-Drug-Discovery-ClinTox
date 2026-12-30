@@ -10,7 +10,7 @@ Full-dataset development analyses included the molecules subsequently used in sa
 
 ## Models and interpretation
 
-The classical comparison uses one fingerprint family, one radius and one bit length. GINE has a different development evaluation design from the classical models. CPU seed variability and fixed-seed MPS variability limit single-run interpretation; the responsible numerical mechanism was not isolated. Selected epochs varied across nested folds. No uncertainty test establishes that chirality helps more under one splitting strategy. Fragment-policy sensitivity and potential shortcuts associated with the all-positive multi-fragment subset were not evaluated. Curation comparisons changed evaluation membership, and no controlled estimate isolates a training-label benefit.
+The classical comparison uses one fingerprint family, one radius and one bit length. GINE has a different development evaluation design from the classical models. CPU seed variability and fixed-seed MPS variability limit single-run interpretation; the responsible numerical mechanism was not isolated. Selected epochs varied across nested folds. No uncertainty test establishes that chirality helps more under one splitting strategy. Controlled curation and largest-fragment ablations were conducted for achiral XGBoost across 50-fold cross-validation, whereas GINE and chirality-aware models were not re-run under those ablations.
 
 ## Applicability and reproducibility
 
