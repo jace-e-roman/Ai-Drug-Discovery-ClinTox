@@ -1,7 +1,7 @@
 // Scientific rendering from experimental coordinates; requires Playwright and a WebGL-capable browser.
 const path=require('path');
 const root=path.resolve(__dirname,'..');
-const {chromium}=require('/Users/romano/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const {chromium}=require(require('os').homedir()+'/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const fs=require('fs');
 (async()=>{
 const browser=await chromium.launch({headless:true,args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});

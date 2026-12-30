@@ -30,7 +30,7 @@ import refs as refmod
 PAPER = Path(__file__).resolve().parent
 OUT = PAPER / "ajur"
 FIGROOT = PAPER.parent / "figures"
-PANDOC = shutil.which("pandoc") or "/Users/romano/miniforge3/envs/clintox/bin/pandoc"
+PANDOC = shutil.which("pandoc") or str(Path.home() / "miniforge3/envs/clintox/bin/pandoc")
 
 FIGURES = [
     ("Sensitivity to dataset construction", "revision_curation_ap.png",
@@ -146,7 +146,7 @@ def main():
     print("PDF is exported from this styled DOCX using the bundled document renderer.")
     staged.unlink()
     # One layout source: PDF is exported from the fully styled Word file.
-    renderer = Path("/Users/romano/.codex/plugins/cache/openai-primary-runtime/documents/26.1119.11507/skills/documents/render_docx.py")
+    renderer = Path.home() / ".codex/plugins/cache/openai-primary-runtime/documents/26.1119.11507/skills/documents/render_docx.py"
     qa = PAPER.parent / "work" / "ajur_render"
     rr = subprocess.run([sys.executable, str(renderer), str(OUT / "manuscript_ajur.docx"),
                          "--output_dir", str(qa), "--emit_pdf"], capture_output=True, text=True)

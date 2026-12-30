@@ -14,7 +14,7 @@ ROOT = PAPER.parent
 FIGROOT = ROOT / "figures"
 OUT_PDF = PAPER / "ClinTox_Reliability_Manuscript.pdf"
 WORK = ROOT / "work" / "clintox_tex"
-TECTONIC = shutil.which("tectonic") or "/Users/romano/.local/bin/tectonic"
+TECTONIC = shutil.which("tectonic") or str(Path.home() / ".local/bin/tectonic")
 
 FIGURES = {
     "Sensitivity to dataset construction": (
