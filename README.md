@@ -221,3 +221,9 @@ Software: RDKit, scikit-learn, XGBoost, PyTorch, PyTorch Geometric, matplotlib.
 Structure shown in the poster's proposed-extension panel: RCSB PDB 5VA2, hERG
 cryo-EM structure, Wang W. & MacKinnon R., *Cell* 2017;169:422. Experimental,
 not predicted, and not a result of this study.
+
+---
+
+## License
+
+The code is under the [MIT License](LICENSE). The ClinTox data, protein structures and bundled 3Dmol.js keep their original terms. The manuscripts, poster and logos are not covered.
