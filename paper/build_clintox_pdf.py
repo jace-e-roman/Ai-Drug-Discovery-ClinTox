@@ -284,6 +284,7 @@ def main():
     refs_tex = build_references(order, db)
 
     logo_path = (PAPER / "assets" / "qevora-drugdev-logo.png").as_posix()
+    orcid_path = (PAPER / "assets" / "orcid_icon.pdf").as_posix()
     title = " ".join(part(aj, "TITLE").split())
     contribution = (
         "This study combines a structure-label audit, representation and split comparisons, "
@@ -300,6 +301,7 @@ def main():
 \\usepackage{{graphicx}}
 \\usepackage{{booktabs}}
 \\usepackage{{url}}
+\\usepackage[hidelinks]{{hyperref}}
 \\urlstyle{{same}}
 \\setlength{{\\parskip}}{{4pt}}
 \\setlength{{\\parindent}}{{0pt}}
@@ -309,7 +311,7 @@ def main():
 \\begin{{center}}
 {{\\LARGE\\bfseries {tex_escape(title)}\\par}}
 \\vspace{{6pt}}
-{{\\normalsize Jace E. Roman\\textsuperscript{{1}}\\par}}
+{{\\normalsize Jace E. Roman\\hspace{{2.5pt}}\\href{{https://orcid.org/0009-0005-9268-2049}}{{\\raisebox{{0.25ex}}{{\\includegraphics[height=1.65ex]{{{orcid_path}}}}}}}\\par}}
 \\vspace{{2pt}}
 {{\\small Department of Public Health, Temple University, Philadelphia, PA\\\\
 Correspondence: jace.roman@temple.edu, jace@qevora.dev\\par}}
